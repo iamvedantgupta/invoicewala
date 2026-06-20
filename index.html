@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InvoiceWala — Free GST Invoice Generator</title>
+  <meta name="description" content="Generate professional GST-compliant invoices instantly. Free, no signup, no watermark. Built for Indian freelancers and small businesses." />
+  <meta name="keywords" content="GST invoice generator, free invoice, India invoice, freelancer invoice, GST calculator" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">₹</span>
+      <span class="logo-text">Invoice<strong>Wala</strong></span>
+    </div>
+    <nav class="header-nav">
+      <span class="nav-badge">100% Free · No Signup</span>
+      <a href="https://digitalheroesco.com" target="_blank" class="btn-dh">Built for Digital Heroes</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">GST Invoice Generator — India</div>
+    <h1 class="hero-headline">
+      Professional Invoices.<br/>
+      <em>Zero Friction.</em>
+    </h1>
+    <p class="hero-sub">
+      Fill in your details, add line items, choose GST slab — download a pixel-perfect PDF in seconds.
+      No account. No watermark. No subscription.
+    </p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">0</span><span class="stat-label">Rupees to use</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">PDF</span><span class="stat-label">Direct download</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">GST</span><span class="stat-label">Auto-calculated</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MAIN BUILDER ===== -->
+<main class="builder-wrap">
+  <div class="builder-layout">
+
+    <!-- LEFT: FORM PANEL -->
+    <div class="form-panel">
+
+      <!-- Seller Info -->
+      <section class="form-section">
+        <div class="section-label">
+          <span class="section-num">01</span>
+          <span>Your Business Info</span>
+        </div>
+        <div class="field-grid">
+          <div class="field full">
+            <label>Business / Freelancer Name *</label>
+            <input type="text" id="sellerName" placeholder="e.g. Vedant Gupta" />
+          </div>
+          <div class="field full">
+            <label>Address</label>
+            <textarea id="sellerAddress" rows="2" placeholder="123, Tech Park, Ghaziabad, UP 201001"></textarea>
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input type="email" id="sellerEmail" placeholder="you@email.com" />
+          </div>
+          <div class="field">
+            <label>Phone</label>
+            <input type="tel" id="sellerPhone" placeholder="+91 98765 43210" />
+          </div>
+          <div class="field">
+            <label>GSTIN (optional)</label>
+            <input type="text" id="sellerGSTIN" placeholder="27AAPFU0939F1ZV" maxlength="15" style="text-transform:uppercase;" />
+          </div>
+          <div class="field">
+            <label>PAN (optional)</label>
+            <input type="text" id="sellerPAN" placeholder="AAPFU0939F" maxlength="10" style="text-transform:uppercase;" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Client Info -->
+      <section class="form-section">
+        <div class="section-label">
+          <span class="section-num">02</span>
+          <span>Bill To (Client)</span>
+        </div>
+        <div class="field-grid">
+          <div class="field full">
+            <label>Client / Company Name *</label>
+            <input type="text" id="clientName" placeholder="e.g. Digital Heroes Pvt Ltd" />
+          </div>
+          <div class="field full">
+            <label>Client Address</label>
+            <textarea id="clientAddress" rows="2" placeholder="456, Business Bay, Mumbai, MH 400001"></textarea>
+          </div>
+          <div class="field">
+            <label>Client Email</label>
+            <input type="email" id="clientEmail" placeholder="client@company.com" />
+          </div>
+          <div class="field">
+            <label>Client GSTIN (optional)</label>
+            <input type="text" id="clientGSTIN" placeholder="22AAAAA0000A1Z5" style="text-transform:uppercase;" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Invoice Meta -->
+      <section class="form-section">
+        <div class="section-label">
+          <span class="section-num">03</span>
+          <span>Invoice Details</span>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label>Invoice Number *</label>
+            <input type="text" id="invoiceNumber" placeholder="INV-2025-001" />
+          </div>
+          <div class="field">
+            <label>Invoice Date *</label>
+            <input type="date" id="invoiceDate" />
+          </div>
+          <div class="field">
+            <label>Due Date</label>
+            <input type="date" id="dueDate" />
+          </div>
+          <div class="field">
+            <label>Currency</label>
+            <select id="currency">
+              <option value="INR">₹ INR (Indian Rupee)</option>
+              <option value="USD">$ USD (US Dollar)</option>
+              <option value="EUR">€ EUR (Euro)</option>
+              <option value="GBP">£ GBP (British Pound)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Line Items -->
+      <section class="form-section">
+        <div class="section-label">
+          <span class="section-num">04</span>
+          <span>Services / Products</span>
+        </div>
+
+        <div id="lineItems" class="line-items-container">
+          <!-- Rows injected by JS -->
+        </div>
+
+        <button class="btn-add-item" onclick="addLineItem()">
+          <span class="add-icon">+</span> Add Item
+        </button>
+      </section>
+
+      <!-- GST & Tax -->
+      <section class="form-section">
+        <div class="section-label">
+          <span class="section-num">05</span>
+          <span>Tax & Totals</span>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label>GST Type</label>
+            <select id="gstType" onchange="recalculate()">
+              <option value="none">No GST</option>
+              <option value="igst" selected>IGST (Inter-state)</option>
+              <option value="cgst_sgst">CGST + SGST (Intra-state)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>GST Rate</label>
+            <select id="gstRate" onchange="recalculate()">
+              <option value="0">0%</option>
+              <option value="5">5%</option>
+              <option value="12">12%</option>
+              <option value="18" selected>18%</option>
+              <option value="28">28%</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Discount (%)</label>
+            <input type="number" id="discountPct" placeholder="0" min="0" max="100" oninput="recalculate()" />
+          </div>
+          <div class="field">
+            <label>Additional Notes</label>
+            <textarea id="invoiceNotes" rows="2" placeholder="Payment due in 15 days. UPI: yourname@bank"></textarea>
+          </div>
+        </div>
+
+        <!-- Summary Box -->
+        <div class="summary-box">
+          <div class="summary-row"><span>Subtotal</span><span id="sumSubtotal">₹0.00</span></div>
+          <div class="summary-row discount-row hidden" id="discountRow"><span>Discount</span><span id="sumDiscount">-₹0.00</span></div>
+          <div class="summary-row" id="gstRow1"><span id="gstLabel1">IGST (18%)</span><span id="sumGST1">₹0.00</span></div>
+          <div class="summary-row hidden" id="gstRow2"><span id="gstLabel2">SGST (9%)</span><span id="sumGST2">₹0.00</span></div>
+          <div class="summary-row total-row"><span>Total</span><span id="sumTotal">₹0.00</span></div>
+          <div class="summary-row words-row"><span>In Words:</span><span id="sumWords" class="words-text">Zero Rupees Only</span></div>
+        </div>
+      </section>
+
+      <!-- Branding -->
+      <section class="form-section">
+        <div class="section-label">
+          <span class="section-num">06</span>
+          <span>Your Contact on Invoice</span>
+        </div>
+        <div class="field-grid">
+          <div class="field full">
+            <label>Your Full Name (appears on invoice footer)</label>
+            <input type="text" id="yourName" placeholder="Vedant Gupta" />
+          </div>
+          <div class="field full">
+            <label>Your Email (appears on invoice footer)</label>
+            <input type="email" id="yourEmail" placeholder="vedantgupta3742@gmail.com" />
+          </div>
+        </div>
+      </section>
+
+      <!-- Actions -->
+      <div class="action-bar">
+        <button class="btn-secondary" onclick="resetForm()">Clear All</button>
+        <button class="btn-primary" onclick="generatePDF()">
+          <span class="btn-icon">⬇</span> Download PDF Invoice
+        </button>
+      </div>
+
+    </div><!-- /form-panel -->
+
+    <!-- RIGHT: LIVE PREVIEW -->
+    <div class="preview-panel">
+      <div class="preview-header">
+        <span>Live Preview</span>
+        <span class="preview-tag">Updates as you type</span>
+      </div>
+
+      <!-- THE INVOICE TEMPLATE (also used for PDF) -->
+      <div id="invoicePreview" class="invoice-doc">
+
+        <!-- Invoice Top -->
+        <div class="inv-header">
+          <div class="inv-brand">
+            <div class="inv-business-name" id="prev-sellerName">Your Business Name</div>
+            <div class="inv-seller-details">
+              <span id="prev-sellerAddress" class="inv-address">Your Address</span>
+              <span id="prev-sellerEmail" class="inv-contact"></span>
+              <span id="prev-sellerPhone" class="inv-contact"></span>
+              <span id="prev-sellerGSTIN" class="inv-gstin"></span>
+              <span id="prev-sellerPAN" class="inv-pan"></span>
+            </div>
+          </div>
+          <div class="inv-title-block">
+            <div class="inv-title">TAX INVOICE</div>
+            <div class="inv-meta-grid">
+              <div class="inv-meta-item"><span class="inv-meta-label">Invoice #</span><span class="inv-meta-val" id="prev-invoiceNumber">INV-2025-001</span></div>
+              <div class="inv-meta-item"><span class="inv-meta-label">Date</span><span class="inv-meta-val" id="prev-invoiceDate">—</span></div>
+              <div class="inv-meta-item"><span class="inv-meta-label">Due</span><span class="inv-meta-val" id="prev-dueDate">—</span></div>
+              <div class="inv-meta-item"><span class="inv-meta-label">Currency</span><span class="inv-meta-val" id="prev-currency">INR</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div class="inv-divider-accent"></div>
+
+        <!-- Bill To -->
+        <div class="inv-parties">
+          <div class="inv-party">
+            <div class="inv-party-label">Bill From</div>
+            <div class="inv-party-name" id="prev-fromName">—</div>
+            <div class="inv-party-detail" id="prev-fromAddress">—</div>
+            <div class="inv-party-detail" id="prev-fromGSTIN"></div>
+          </div>
+          <div class="inv-party">
+            <div class="inv-party-label">Bill To</div>
+            <div class="inv-party-name" id="prev-clientName">—</div>
+            <div class="inv-party-detail" id="prev-clientAddress">—</div>
+            <div class="inv-party-detail" id="prev-clientEmail"></div>
+            <div class="inv-party-detail" id="prev-clientGSTIN"></div>
+          </div>
+        </div>
+
+        <!-- Line Items Table -->
+        <table class="inv-table">
+          <thead>
+            <tr>
+              <th class="col-sno">#</th>
+              <th class="col-desc">Description</th>
+              <th class="col-hsn">HSN/SAC</th>
+              <th class="col-qty">Qty</th>
+              <th class="col-rate">Rate</th>
+              <th class="col-amount">Amount</th>
+            </tr>
+          </thead>
+          <tbody id="prev-lineItems">
+            <tr class="empty-row">
+              <td colspan="6" style="text-align:center;color:#b0b8c9;padding:24px;">Add items in the form to see them here</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Totals -->
+        <div class="inv-totals-wrap">
+          <div class="inv-notes-col">
+            <div class="inv-notes-label">Notes</div>
+            <div class="inv-notes-text" id="prev-notes">Payment due in 15 days.</div>
+          </div>
+          <div class="inv-totals-col">
+            <div class="inv-total-row"><span>Subtotal</span><span id="prev-subtotal">₹0.00</span></div>
+            <div class="inv-total-row hidden" id="prev-discountRow"><span id="prev-discountLabel">Discount</span><span id="prev-discount">-₹0.00</span></div>
+            <div class="inv-total-row" id="prev-gstRow1"><span id="prev-gstLabel1">IGST (18%)</span><span id="prev-gst1">₹0.00</span></div>
+            <div class="inv-total-row hidden" id="prev-gstRow2"><span id="prev-gstLabel2">SGST (9%)</span><span id="prev-gst2">₹0.00</span></div>
+            <div class="inv-total-row grand-total"><span>Total</span><span id="prev-total">₹0.00</span></div>
+          </div>
+        </div>
+
+        <!-- Amount in Words -->
+        <div class="inv-words">
+          Amount in Words: <strong id="prev-words">Zero Rupees Only</strong>
+        </div>
+
+        <!-- Footer -->
+        <div class="inv-footer">
+          <div class="inv-footer-left">
+            <div class="inv-signature-label">Authorised Signatory</div>
+            <div class="inv-signature-line"></div>
+            <div class="inv-footer-name" id="prev-yourName">—</div>
+            <div class="inv-footer-email" id="prev-yourEmail">—</div>
+          </div>
+          <div class="inv-footer-right">
+            <div class="inv-thankyou">Thank you for your business!</div>
+            <div class="inv-generated-by">Generated by <strong>InvoiceWala</strong> · invoicewala.vercel.app</div>
+          </div>
+        </div>
+
+      </div><!-- /invoicePreview -->
+
+    </div><!-- /preview-panel -->
+
+  </div><!-- /builder-layout -->
+</main>
+
+<!-- ===== ABOUT ===== -->
+<section class="about-section">
+  <div class="about-inner">
+    <div class="about-card">
+      <div class="about-icon">🏗</div>
+      <h3>Why I built this</h3>
+      <p>As a CS student freelancing on the side, I kept running into paid invoice tools that either added watermarks or required a subscription just to download a PDF. InvoiceWala fixes that — completely free, GST-ready, no strings.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">⚡</div>
+      <h3>What makes it fast</h3>
+      <p>Everything runs in your browser. No server, no uploads, no storage. Your invoice data never leaves your device. Download happens client-side using jsPDF.</p>
+    </div>
+    <div class="about-card">
+      <div class="about-icon">🇮🇳</div>
+      <h3>Built for India</h3>
+      <p>Supports IGST (inter-state) and CGST + SGST (intra-state) split. Correct GST slabs: 0%, 5%, 12%, 18%, 28%. Amount-in-words in INR format as per Indian convention.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SITE FOOTER ===== -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="logo-icon">₹</span>
+      <span>InvoiceWala</span>
+    </div>
+    <div class="footer-center">
+      <p>Free GST Invoice Generator for Indian Freelancers & Small Businesses</p>
+      <p class="footer-sub">No signup · No watermark · Download PDF instantly</p>
+    </div>
+    <a href="https://digitalheroesco.com" target="_blank" class="btn-dh footer-dh-btn">Built for Digital Heroes</a>
+  </div>
+</footer>
+
+<!-- PDF Generation Toast -->
+<div id="toast" class="toast hidden">
+  <span class="toast-icon">✓</span>
+  <span id="toastMsg">Invoice downloaded!</span>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
